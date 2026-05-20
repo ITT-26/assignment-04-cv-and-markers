@@ -42,14 +42,8 @@ window = pyglet.window.Window(WINDOW_WIDTH, WINDOW_HEIGHT)
 def on_draw():
     window.clear()
     ret, frame = cap.read()
+    # TODO: do magic here
     img = cv2glet(frame, 'BGR')
-    
-    # # simple but not as performant
-    # img.blit(0, 0, 0)
-
-    # more performant
-    sprite = pyglet.sprite.Sprite(img)
-    sprite.draw()
-
+    img.blit(0, 0, 0)
 
 pyglet.app.run()

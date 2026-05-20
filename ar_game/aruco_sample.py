@@ -7,10 +7,10 @@ video_id = 0
 if len(sys.argv) > 1:
     video_id = int(sys.argv[1])
 
-# Define the ArUco dictionary and parameters
-aruco_dict = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_6X6_250)
-aruco_params =  cv2.aruco.DetectorParameters()
-detector = cv2.aruco.ArucoDetector(aruco_dict, aruco_params)
+# Define the ArUco dictionary, parameters, and detector
+aruco_dict = aruco.getPredefinedDictionary(aruco.DICT_6X6_250)
+aruco_params = aruco.DetectorParameters()
+detector = aruco.ArucoDetector(aruco_dict, aruco_params)
 
 # Create a video capture object for the webcam
 cap = cv2.VideoCapture(video_id)
@@ -24,7 +24,6 @@ while True:
 
     # Detect ArUco markers in the frame
     corners, ids, rejectedImgPoints = detector.detectMarkers(gray)
-    print(ids)
 
     # Check if marker is detected
     if ids is not None:
